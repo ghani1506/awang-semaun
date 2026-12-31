@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Awang Semaun: Rise of Brunei</title>
+    <meta name="claude:search" content="Awang Semaun: Rise of Brunei, a third-person 3D adventure inspired by Brunei's epic poem. The player explores a jungle settlement and river, climbs, fishes, paddles, fights raiders and gathers the founding brothers. Chapter I with four missions, free roam and a heritage encyclopedia, in Brunei Malay with Malay or English subtitles." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="The birth of a kingdom. The courage of a warrior. The legacy of a legend." />
+    <meta name="theme-color" content="#14201c" />
+    <link rel="icon" href="./ikon.svg" />
+    <script type="module" crossorigin src="./assets/index-Bs-YLRGA.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-hcBJw8zK.css">
+  </head>
+  <body>
+    <canvas id="app"></canvas>
+    <div id="hud" hidden>
+      <section id="tugas" aria-live="polite"><h2 id="tugas-judul"></h2><p id="tugas-teks"></p><p id="arah"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1 20 22 12 17 4 22Z" /></svg><span></span></p></section>
+      <div id="kanan"><button id="b-menu" type="button" aria-label="Menu">☰</button><canvas id="peta-kecil" width="300" height="300"></canvas></div>
+      <div id="diri">
+        <div class="palang" id="b-nyawa"><span data-ms="Nyawa" data-en="Health">Nyawa</span><i><b></b></i></div>
+        <div class="palang tenaga" id="b-tenaga"><span data-ms="Stamina" data-en="Stamina">Stamina</span><i><b></b></i></div>
+      </div>
+      <div id="tengah">
+        <div class="palang musuh" id="b-musuh" hidden><span></span><i><b></b></i></div>
+        <div class="palang" id="b-warga" hidden><span data-ms="Orang kampong" data-en="Villagers">Orang kampong</span><i><b></b></i></div>
+        <div class="palang" id="b-angkat" hidden><span data-ms="Angkat!" data-en="Lift!">Angkat!</span><i><b></b></i></div>
+      </div>
+      <div id="aksi"></div>
+      <div id="kayu" aria-hidden="true"><i></i></div>
+      <div id="sentuh">
+        <button type="button" data-kod="ShiftLeft" data-ms="Lari" data-en="Run" class="lari">Lari</button>
+        <button type="button" data-kod="Space" data-ms="Lompat" data-en="Jump" class="lompat">Lompat</button>
+        <button type="button" data-kod="KeyJ" data-ms="Serang" data-en="Strike" class="t">Serang</button>
+        <button type="button" data-kod="KeyK" data-ms="Tangkis" data-en="Block" class="t">Tangkis</button>
+        <button type="button" data-kod="KeyL" data-ms="Elak" data-en="Dodge" class="t">Elak</button>
+        <button type="button" data-kod="KeyR" data-ms="Hentam" data-en="Slam" class="t" id="hentam">Hentam</button>
+      </div>
+      <div id="kata" role="status"></div>
+      <div id="tajuk-misi" aria-live="polite"><span></span><strong></strong></div>
+      <div id="pancing" hidden><p></p><div><i></i><b></b></div></div>
+    </div>
+    <section id="sinema" hidden><p></p><p></p><button id="langkau" type="button">Langkau</button></section>
+    <section id="dialog" hidden aria-live="polite"><h3></h3><p></p><p></p><button type="button">Terus</button></section>
+    <section id="panel" hidden role="dialog" aria-modal="true"><button type="button" id="tutup" aria-label="Tutup">✕</button><div id="panel-isi"></div></section>
+    <main id="mula">
+      <div class="kad">
+        <h1>Awang Semaun</h1>
+        <p class="anak">Rise of Brunei</p>
+        <p data-ms="Kelahiran sebuah kerajaan. Keberanian seorang pahlawan. Warisan sebuah legenda." data-en="The birth of a kingdom. The courage of a warrior. The legacy of a legend.">Kelahiran sebuah kerajaan. Keberanian seorang pahlawan. Warisan sebuah legenda.</p>
+        <div id="bahasa" role="group" aria-label="Bahasa / Language"><button type="button" data-b="ms">Bahasa Melayu</button><button type="button" data-b="en">English</button></div>
+        <div class="dua"><button id="sambung" type="button" hidden data-ms="Sambung" data-en="Continue">Sambung</button><button id="mula-baru" type="button" disabled>…</button></div>
+        <details><summary data-ms="Cara bermain" data-en="How to play">Cara bermain</summary>
+          <ul>
+            <li><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <span data-ms="bergerak, seret skrin untuk memandang" data-en="move, drag to look around">bergerak</span></li>
+            <li><kbd>Shift</kbd> <span data-ms="berlari" data-en="run">berlari</span>, <kbd>Space</kbd> <span data-ms="melompat" data-en="jump">melompat</span>, <kbd>E</kbd> <span data-ms="bertindak" data-en="act">bertindak</span></li>
+            <li><kbd>J</kbd> <span data-ms="menyerang" data-en="strike">menyerang</span>, <kbd>K</kbd> <span data-ms="tahan untuk menangkis" data-en="hold to block">menangkis</span>, <kbd>L</kbd> <span data-ms="mengelak" data-en="dodge">mengelak</span></li>
+            <li><kbd>M</kbd> <span data-ms="peta" data-en="map">peta</span>, <kbd>C</kbd> <span data-ms="watak" data-en="character">watak</span>, <kbd>B</kbd> <span data-ms="warisan" data-en="heritage">warisan</span></li>
+          </ul>
+        </details>
+        <p class="nota"><span data-ms="Diilhamkan oleh Syair Awang Semaun. Misi, dialog dan Panglima Bayang ialah rekaan." data-en="Inspired by the Syair Awang Semaun. The missions, dialogue and Panglima Bayang are invented.">Diilhamkan oleh Syair Awang Semaun.</span> <a href="https://github.com/lordsayur/water-taxi-sim" target="_blank" rel="noopener">Water Taxi</a> (lordsayur, <a href="./LICENSE.txt" target="_blank" rel="noopener">MIT</a>)</p>
+      </div>
+    </main>
+  </body>
+</html>
